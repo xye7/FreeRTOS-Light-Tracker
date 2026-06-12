@@ -26,15 +26,18 @@ volatile uint16_t left, right;
 volatile uint16_t sensitivity; 
 SemaphoreHandle_t dataMutex;
 
+//FreeRTOS functions
 void sensorTask(void *pvParameters);
 void controlTask(void *pvParameters);
 void displayTask(void *pvParameters);
 void hc05Task(void *pvParameters);
+
 void phototransistors(volatile uint16_t &left, volatile uint16_t &right);
 uint16_t potentiomotor();
 void servo(uint16_t left, uint16_t right, uint16_t pot_value);
 
-void controlTask(void *pvParameters){
+//Using FreeRTOS, I took the data from the left and right phototransistors with the current potentiomotor settings dictating where the servo points to and up to what values the OLED screen displays
+void controlTask(void *pvParameters){ 
     while(1){
         uint16_t l, r, sens;
         xSemaphoreTake(dataMutex, portMAX_DELAY);
